@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diner Tip & Bill Split Calculator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8f5f0;
+      color: #2b2623;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      color: #b83b2b;
+    }
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .results {
+      background: #fdf3e7;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .row.total {
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-top: 1px solid #e2d2be;
+      padding-top: 8px;
+      margin-bottom: 0;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .footer a {
+      color: #b83b2b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Diner Tip &amp; Bill Split</h1>
+    <p class="subtitle">Quickly calculate tip and split the check at your favorite diner.</p>
+
+    <label for="bill">Total Bill Amount ($)</label>
+    <input type="number" id="bill" placeholder="e.g. 42.50" min="0" step="0.01" oninput="calculate()" />
+
+    <label for="tip">Tip Percentage (%)</label>
+    <select id="tip" onchange="calculate()">
+      <option value="15">15% (Standard)</option>
+      <option value="18" selected>18% (Good Service)</option>
+      <option value="20">20% (Great Service)</option>
+      <option value="25">25% (Generous)</option>
+    </select>
+
+    <label for="people">Split Between (People)</label>
+    <input type="number" id="people" value="1" min="1" step="1" oninput="calculate()" />
+
+    <div class="results">
+      <div class="row">
+        <span>Tip Amount:</span>
+        <span id="tipAmount">$0.00</span>
+      </div>
+      <div class="row">
+        <span>Total with Tip:</span>
+        <span id="totalAmount">$0.00</span>
+      </div>
+      <div class="row total">
+        <span>Per Person:</span>
+        <span id="perPerson">$0.00</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      Planning your next meal? Browse the <a href="https://dennys-menu.com" target="_blank" rel="noopener">Denny's Menu Guide</a>.
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const bill = parseFloat(document.getElementById('bill').value) || 0;
+      const tipPercent = parseFloat(document.getElementById('tip').value) || 0;
+      const people = Math.max(1, parseInt(document.getElementById('people').value) || 1);
+
+      const tip = bill * (tipPercent / 100);
+      const total = bill + tip;
+      const each = total / people;
+
+      document.getElementById('tipAmount').textContent = '$' + tip.toFixed(2);
+      document.getElementById('totalAmount').textContent = '$' + total.toFixed(2);
+      document.getElementById('perPerson').textContent = '$' + each.toFixed(2);
+    }
+  </script>
+</body>
+</html>
